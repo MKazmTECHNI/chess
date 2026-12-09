@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chess, but it gets political</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Familjen+Grotesk:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="../shared/pieces.css">
+<link rel="stylesheet" href="../shared/tutorial.css">
+<link rel="stylesheet" href="../politics/politics.css">
+</head>
+<body>
+<main>
+  <div class="table" id="table">
+    <div id="paper" role="dialog" aria-labelledby="headline" hidden></div>
+    <div id="result" role="group" aria-labelledby="verdict" hidden>
+      <strong id="verdict"></strong>
+      <p id="reason"></p>
+      <button type="button" id="again">New game</button>
+      <button type="button" id="review">Look back at the game</button>
+    </div>
+  </div>
+  <section class="side">
+    <div class="top">
+      <h1><a href="../index.html">Chess, but</a> it gets political</h1>
+      <button type="button" class="howto" id="howto">How to play</button>
+    </div>
+    <div id="players"></div>
+    <p id="status" role="status"></p>
+    <div id="invite" hidden>
+      <input id="link" readonly aria-label="Invite link">
+      <button type="button" id="copy">Copy link</button>
+    </div>
+    <div id="bills"></div>
+    <h2 id="lawcount"></h2>
+    <ul id="laws"></ul>
+    <div class="nav">
+      <button type="button" id="first" aria-label="First position" title="First position (up arrow)"><svg viewBox="0 0 24 24"><path d="M6 5v14M18 5l-8 7 8 7z"/></svg></button>
+      <button type="button" id="prev" aria-label="Previous move" title="Previous move (left arrow)"><svg viewBox="0 0 24 24"><path d="M16 5l-8 7 8 7z"/></svg></button>
+      <button type="button" id="next" aria-label="Next move" title="Next move (right arrow)"><svg viewBox="0 0 24 24"><path d="M8 5l8 7-8 7z"/></svg></button>
+      <button type="button" id="latest" aria-label="Latest move" title="Latest move (down arrow)"><svg viewBox="0 0 24 24"><path d="M18 5v14M6 5l8 7-8 7z"/></svg></button>
+    </div>
+    <form id="setup">
+      <label>Opponent
+        <select id="mode">
+          <option value="easy">The Opposition, easy</option>
+          <option value="hard">The Opposition, hard</option>
+          <option value="online">A friend, online</option>
+          <option value="two">A friend, same screen</option>
+        </select>
+      </label>
+      <button type="submit">New game</button>
+    </form>
+    <details id="options"><summary>Options</summary>
+      <h2>On your screen</h2>
+      <label class="tick"><input type="checkbox" id="pips" checked><span><b>Voting dots</b> Show how each piece will vote.</span></label>
+      <label class="tick"><input type="checkbox" id="crosses" checked><span><b>Crosses on illegal moves</b> Click one to see which law to blame.</span></label>
+      <label class="tick"><input type="checkbox" id="reds" checked><span><b>Red dots on risky moves</b> Moves that leave your leader open.</span></label>
+      <h2>From your next game</h2>
+      <label class="pick"><b>Votes</b><select id="o-every"><option value="1">Every round</option><option value="2">Every 2 rounds</option><option value="3" selected>Every 3 rounds</option><option value="5">Every 5 rounds</option></select></label>
+      <label class="slide"><b>Laws last</b><input type="range" id="o-last" min="0" max="8" value="3" aria-describedby="lastout"><output id="lastout">4 votes</output></label>
+      <label class="pick"><b>Laws at once</b><select id="o-max"><option value="2">2</option><option value="3">3</option><option value="4" selected>4</option><option value="6">6</option><option value="10">10</option></select></label>
+      <button type="button" id="bookopen" class="wide">Choose which laws come up</button>
+      <p>Online, the host’s options count.</p>
+    </details>
+    <details><summary>How it works</summary>
+      <ul class="how">
+        <li>It’s chess. Capture the enemy leader to win. Check is only a warning.</li>
+        <li>Every 3 rounds, every piece on the board votes on one of two random bills, and the bill with more votes becomes law.</li>
+        <li>Richer pieces get more votes: pawns 1, knights and bishops 3, rooks 5, queens 9, leaders 4.</li>
+        <li>Pieces vote the way their leader does, so back a bill. But a piece that really cares about a bill votes its own way: bishops and the church, pawns and anything for pawns. Some pawns just stay home.</li>
+        <li>Bribe any piece, yours or theirs, except a leader. It costs as many cash as the piece has votes. You get 1 cash every round, and 1 more whenever you lose a piece. Bribing doesn’t use your move.</li>
+        <li>Laws last 4 votes, and only 4 fit at once (looks-only laws don’t count). Both are in Options, and so is the list of laws, where you can switch off any you hate.</li>
+        <li>If a law leaves you with no legal move at all, you may break it.</li>
+      </ul>
+    </details>
+    <details><summary>The news so far</summary><ol id="news"></ol></details>
+  </section>
+</main>
+<dialog id="promo" aria-label="Choose a promotion"></dialog>
+<dialog id="book" aria-labelledby="booktitle">
+  <h2 id="booktitle">The statute book</h2>
+  <p id="bookcount"></p>
+  <div class="bookbar"><button type="button" id="bookall">All on</button><button type="button" id="booknobans">No bans</button><button type="button" id="booknone">All off</button></div>
+  <div id="booklist"></div>
+  <button type="button" id="bookdone" class="wide">Done</button>
+</dialog>
+<script src="../shared/pieces.js"></script>
+<script src="../shared/vendor/peerjs.min.js"></script>
+<script src="../shared/net.js"></script>
+<script src="../shared/motion.js"></script>
+<script src="../shared/sound.js"></script>
+<script src="../shared/tutorial.js"></script>
+<script src="../politics/laws.js"></script>
+<script src="../politics/rules.js"></script>
+<script src="../politics/bot.js"></script>
+<script src="../politics/game.js"></script>
+</body>
+</html>

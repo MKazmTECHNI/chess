@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chess, but</title>
+<meta name="description" content="Normal chess with one rule changed.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Familjen+Grotesk:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="shared/pieces.css">
+<style>
+  /* The page is a chessboard. Each game takes a square, and the picked one finishes the title. */
+  @property --light { syntax: '<color>'; inherits: true; initial-value: #f1f4fb; }
+  @property --dark { syntax: '<color>'; inherits: true; initial-value: #c3cee9; }
+  @property --main { syntax: '<color>'; inherits: true; initial-value: #1c45a3; }
+  * { box-sizing: border-box; }
+  :root { --cols: 4; --q: calc(100vw / 7); transition: --light .3s, --dark .3s, --main .3s; }
+  body { margin: 0; color: #14204a; overflow-x: clip; display: grid; grid-template-columns: calc(var(--q) * 3) 1fr; background: var(--light);
+    font: 1.1rem/1.4 'Familjen Grotesk', system-ui, sans-serif; }
+  header { position: sticky; top: 0; height: 100vh; height: 100svh; padding: calc(var(--q) * .2); display: flex; flex-direction: column; overflow: hidden; z-index: 3; background: var(--light); }
+  h1 { font: 400 calc(var(--q) * .38)/1.02 'Bowlby One', Impact, sans-serif; margin: 0; flex: 1; min-height: 0; }
+  #but { display: block; color: var(--main); transform-origin: 0 0; }
+  .slam { animation: slam .22s cubic-bezier(.5, 0, .9, .6); }
+  @keyframes slam { from { transform: scale(1.7) rotate(-3deg); opacity: 0; } }
+  .do { display: flex; gap: .8rem; align-items: center; min-height: 56px; }
+  .do > * { font: 700 1.15rem/1 'Familjen Grotesk', system-ui, sans-serif; }
+  .do a, .do button { height: 56px; padding: 0 1.8rem; display: grid; place-items: center; border: 0; background: var(--main); color: #fff; text-decoration: none; cursor: pointer; }
+  .do button { background: var(--dark); color: #14204a; }
+  .do p { margin: 0; }
+  [hidden] { display: none !important; }
+  main { position: relative; min-height: 100vh; display: grid; grid-template-columns: repeat(var(--cols), var(--q)); grid-auto-rows: var(--q); align-content: start;
+    background: repeating-conic-gradient(var(--light) 0 25%, var(--dark) 0 50%) 0 0 / calc(var(--q) * 2) calc(var(--q) * 2); }
+  .game { margin: calc(var(--q) * .07); border: 0; padding: 0; cursor: pointer; overflow: hidden; -webkit-tap-highlight-color: transparent; }
+  .game > svg { display: block; width: 100%; height: 100%; }
+  :focus-visible { outline: 5px solid #14204a; outline-offset: 3px; }
+  .game:focus-visible { outline-color: #ffd23f; outline-offset: -5px; }
+  #knight { position: absolute; left: 0; top: 0; width: calc(var(--q) * .46); height: calc(var(--q) * .46); margin: calc(var(--q) * .52) 0 0 calc(var(--q) * .53); z-index: 2; pointer-events: none; }
+
+  .lamp { opacity: .6; animation: lamp 2.4s linear infinite; }
+  @keyframes lamp { 0%, 9% { opacity: 1; } 22%, 100% { opacity: .6; } }
+  .rattle { transform-origin: 50px 64px; animation: rattle .5s ease-in-out infinite alternate; }
+  @keyframes rattle { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+  .belt { animation: belt 2.5s linear infinite; }
+  @keyframes belt { to { transform: translateX(25px); } }
+  .tread { animation: tread 2.5s linear infinite; }
+  @keyframes tread { to { stroke-dashoffset: -25; } }
+  .gear { animation: gear 5s linear infinite; }
+  @keyframes gear { to { transform: rotate(360deg); } }
+  .puff { transform-box: fill-box; transform-origin: center; animation: puff 3s linear infinite; }
+  @keyframes puff { from { transform: scale(.5); } to { transform: translate(16px, -20px) scale(1.8); opacity: 0; } }
+  .rise { animation: rise 3s ease-in-out infinite; }
+  @keyframes rise { 0%, 100% { transform: translateY(14px); } 45%, 60% { transform: translateY(0); } 52% { transform: translate(1px, -1px); } }
+  .siren { animation: lamp 1s linear infinite; }
+  .lean, .lean2 { transform-box: fill-box; transform-origin: 50% 100%; animation: lean 3s ease-in-out infinite; }
+  .lean2 { animation-name: lean2; }
+  @keyframes lean { 45%, 60% { transform: rotate(9deg); } }
+  @keyframes lean2 { 45%, 60% { transform: rotate(-9deg); } }
+  .vote { animation: vote 4s ease-in-out infinite; }
+  .walk { animation: walk 4s linear infinite; }
+  @keyframes walk { 0% { transform: translate(52px, 52px); } 100% { transform: translate(104px, 52px); } }
+  @keyframes vote { 0%, 50%, 100% { transform: none; } 62%, 88% { transform: translateY(42px); } }
+
+  @media (max-width: 760px) {
+    :root { --cols: 2; --q: 50vw; }
+    body { display: block; }
+    header { height: 15rem; padding: 1rem; }
+    h1 { font-size: 2.6rem; }
+    main { min-height: calc(100vh - 15rem); }
+  }
+  @media (prefers-reduced-motion: reduce) { *, :root { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Chess, but <span id="but">you can gamble a piece</span></h1>
+  <div class="do"><a id="play" href="gamble/index.html">Play</a><p id="soon" hidden>Not playable yet</p><button type="button" id="any" hidden>Surprise me</button></div>
+</header>
+<main id="board"></main>
+<script src="shared/pieces.js"></script>
+<script src="games.js"></script>
+<script>
+(function () {
+  const $ = id => document.getElementById(id), board = $('board'), small = matchMedia('(max-width: 760px)'), still = matchMedia('(prefers-reduced-motion: reduce)');
+  // Squares fill up in a knight's tour of 4x3 squares, so each new game is a knight's move from the last.
+  const TOUR = [[0, 0], [2, 1], [0, 2], [1, 0], [3, 1], [1, 2], [2, 0], [3, 2], [1, 1], [3, 0], [2, 2], [0, 1]];
+  const spot = i => small.matches ? [i % 2, i >> 1] : [TOUR[i % 12][0], TOUR[i % 12][1] + 3 * Math.floor(i / 12)];
+  const ready = GAMES.map((g, i) => i).filter(i => GAMES[i].href);
+  let now = -1, timer, before = -1, rolling = false;
+
+  const tiles = GAMES.map((g, i) => {
+    const e = document.createElement(g.href ? 'a' : 'button');
+    if (g.href) e.href = g.href; else e.type = 'button';
+    e.className = 'game';
+    e.style.background = g.main;
+    e.setAttribute('aria-label', `Chess, but ${g.but}${g.href ? '' : ' (not playable yet)'}`);
+    e.innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true">${g.scene()}</svg>`;
+    e.onpointerenter = p => { if (p.pointerType === 'mouse' && !rolling) timer = setTimeout(pick, 70, i); };
+    e.onpointerleave = () => clearTimeout(timer);
+    e.onpointerdown = () => { before = now; };
+    e.onfocus = () => { if (!rolling) pick(i); };
+    // On a touch screen the first tap picks and the second one plays.
+    e.onclick = p => { if (p.pointerType === 'touch' && before !== i) p.preventDefault(); pick(i); };
+    return board.appendChild(e);
+  });
+  board.insertAdjacentHTML('beforeend', `<div id="knight">${Pieces.svg('wN')}</div>`);
+  const knight = $('knight');
+
+  function place() {
+    tiles.forEach((e, i) => { const [x, y] = spot(i); e.style.gridArea = `${y + 1} / ${x + 1}`; });
+    knight.style.transform = at(spot(now));
+    fit();
+  }
+  const at = ([x, y], up = 0) => `translate(calc(var(--q) * ${x}), calc(var(--q) * ${y - up}))`;
+
+  // Long names shrink until they fit.
+  function fit() {
+    const h = document.querySelector('h1'), b = $('but');
+    b.style.fontSize = '';
+    for (let k = 1; k > .3 && (h.scrollHeight > h.clientHeight + 1 || h.scrollWidth > h.clientWidth + 1); k -= .05) b.style.fontSize = k + 'em';
+  }
+
+  function pick(i) {
+    if (i === now) return;
+    const g = GAMES[i], first = now < 0, a = first ? null : spot(now), b = spot(i);
+    now = i;
+    for (const k of ['light', 'dark', 'main']) document.documentElement.style.setProperty('--' + k, g[k]);
+    $('but').textContent = g.but;
+    $('play').hidden = !g.href; $('soon').hidden = !!g.href;
+    if (g.href) $('play').href = g.href;
+    fit();
+    if (first) return;
+    $('but').classList.remove('slam'); void $('but').offsetWidth; $('but').classList.add('slam');
+    knight.style.transform = at(b);
+    if (still.matches) return;
+    // The long leg first, then the short one, like a knight.
+    const corner = Math.abs(b[0] - a[0]) > Math.abs(b[1] - a[1]) ? [b[0], a[1]] : [a[0], b[1]];
+    knight.getAnimations().forEach(x => x.cancel());
+    knight.animate([{ transform: at(a) }, { transform: at(corner, .25), offset: .6 }, { transform: at(b) }], { duration: 320, easing: 'ease-in-out' });
+  }
+
+  // Hop around, then stop on a game you can play.
+  $('any').hidden = ready.length < 2;
+  $('any').onclick = async () => {
+    if (rolling) return;
+    rolling = true;
+    const rest = ready.filter(i => i !== now), end = rest[Math.floor(Math.random() * rest.length)];
+    for (let n = 0; n < 5 && !still.matches; n++) {
+      const o = GAMES.map((g, i) => i).filter(i => i !== now && (n < 4 || i !== end));
+      if (o.length) pick(o[Math.floor(Math.random() * o.length)]);
+      await new Promise(r => setTimeout(r, 340));
+    }
+    pick(end);
+    tiles[end].scrollIntoView({ block: 'nearest', behavior: still.matches ? 'auto' : 'smooth' });
+    rolling = false;
+  };
+
+  pick(0);
+  place();
+  addEventListener('resize', place);
+  document.fonts.ready.then(fit);
+})();
+</script>
+</body>
+</html>

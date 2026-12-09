@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chess, but AI steals your job</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Familjen+Grotesk:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="../shared/pieces.css">
+<link rel="stylesheet" href="../shared/tutorial.css">
+<link rel="stylesheet" href="../ai/ai.css">
+</head>
+<body>
+<main>
+  <div class="frame">
+    <div class="table" id="table">
+      <div id="result" role="group" aria-labelledby="verdict" hidden>
+        <strong id="verdict"></strong>
+        <p id="reason"></p>
+        <button type="button" id="again">New game</button>
+        <button type="button" id="review">Look back at the game</button>
+      </div>
+    </div>
+  </div>
+  <section class="side">
+    <div class="top">
+      <h1><a href="../index.html">Chess, but</a> AI steals your job</h1>
+      <button type="button" class="howto" id="howto">How to play</button>
+    </div>
+    <div id="players"></div>
+    <div id="ai" aria-live="polite"><span class="spark" aria-hidden="true">✦</span><p id="aisays"></p></div>
+    <button type="button" id="ask"><span class="spark" aria-hidden="true">✦</span><span><b>Ask AI</b><small id="asknote"></small></span></button>
+    <p id="status" role="status"></p>
+    <div id="invite" hidden>
+      <input id="link" readonly aria-label="Invite link">
+      <button type="button" id="copy">Copy link</button>
+    </div>
+    <div id="skills" aria-live="polite"></div>
+    <div class="nav">
+      <button type="button" id="first" aria-label="First position" title="First position (up arrow)"><svg viewBox="0 0 24 24"><path d="M6 5v14M18 5l-8 7 8 7z"/></svg></button>
+      <button type="button" id="prev" aria-label="Previous move" title="Previous move (left arrow)"><svg viewBox="0 0 24 24"><path d="M16 5l-8 7 8 7z"/></svg></button>
+      <button type="button" id="next" aria-label="Next move" title="Next move (right arrow)"><svg viewBox="0 0 24 24"><path d="M8 5l8 7-8 7z"/></svg></button>
+      <button type="button" id="latest" aria-label="Latest move" title="Latest move (down arrow)"><svg viewBox="0 0 24 24"><path d="M18 5v14M6 5l8 7-8 7z"/></svg></button>
+    </div>
+    <form id="setup">
+      <label>Opponent
+        <select id="mode">
+          <option value="easy">The CEO, easy</option>
+          <option value="hard">The CEO, hard</option>
+          <option value="online">A friend, online</option>
+          <option value="two">A friend, same screen</option>
+        </select>
+      </label>
+      <button type="submit">New game</button>
+    </form>
+    <details id="options"><summary>Options</summary>
+      <h2>On your screen</h2>
+      <label class="tick"><input type="checkbox" id="dots" checked><span><b>Red dots on risky moves</b> Moves that leave your king open.</span></label>
+      <h2>From your next game</h2>
+      <label class="pick"><b>Skills forgotten per ask</b><select id="o-rot"><option value="0">None, it’s free</option><option value="1" selected>1</option><option value="2">2</option><option value="3">3, brain rot</option></select></label>
+      <label class="pick"><b>The AI learns from your last</b><select id="o-memory"><option value="4">4 moves, collapses fast</option><option value="6" selected>6 moves</option><option value="10">10 moves, holds up longer</option></select></label>
+      <p>Online, the host’s options count.</p>
+    </details>
+    <p id="inplay"></p>
+    <details><summary>How it works</summary>
+      <ul class="rules">
+        <li>It’s chess with no check rule: capture the king to win. Red dots warn you when a move leaves your king open.</li>
+        <li>On your turn, move a piece yourself or press Ask AI. The AI knows every rule and plays a strong move for you.</li>
+        <li>Every time you ask, you forget a skill. The harmless ones go first (en passant, castling), then it gets worse: knights that can’t jump backwards, rooks that only go up, pieces you can’t move at all. The AI can still move anything.</li>
+        <li>The AI learns from the moves you make yourself. Its quality is the share of your last 6 moves you made by hand. Ask too often and it learns from its own moves instead, and it plays, and talks, like it.</li>
+        <li>So don’t ignore it, because your opponent won’t. Just don’t let it do your job.</li>
+      </ul>
+    </details>
+    <details><summary>Game history</summary><ol id="moves"></ol></details>
+  </section>
+</main>
+<dialog id="promo" aria-label="Choose a promotion"></dialog>
+<script src="../shared/chess.js"></script>
+<script src="../shared/pieces.js"></script>
+<script src="../shared/vendor/peerjs.min.js"></script>
+<script src="../shared/net.js"></script>
+<script src="../shared/motion.js"></script>
+<script src="../shared/sound.js"></script>
+<script src="../shared/tutorial.js"></script>
+<script src="../ai/rules.js"></script>
+<script src="../ai/bot.js"></script>
+<script src="../ai/game.js"></script>
+</body>
+</html>

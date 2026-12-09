@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chess, but you can gamble a piece</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Familjen+Grotesk:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="../shared/pieces.css">
+<link rel="stylesheet" href="../shared/tutorial.css">
+<link rel="stylesheet" href="../gamble/gamble.css">
+</head>
+<body>
+<main>
+  <div class="table" id="table">
+    <div id="mate" aria-hidden="true" hidden>Checkmate</div>
+    <div id="result" role="group" aria-labelledby="verdict" hidden>
+      <strong id="verdict"></strong>
+      <p id="reason"></p>
+      <button type="button" id="again">New game</button>
+      <button type="button" id="review">Look back at the game</button>
+    </div>
+  </div>
+  <section class="side">
+    <div class="top">
+      <h1><a href="../index.html">Chess, but</a> you can gamble a piece</h1>
+      <button type="button" class="howto" id="howto">How to play</button>
+    </div>
+    <div class="players" id="players"></div>
+    <div class="action">
+      <p id="status" role="status"></p>
+      <div id="invite" hidden>
+        <input id="link" readonly aria-label="Invite link">
+        <button type="button" id="copy">Copy link</button>
+      </div>
+      <button id="spin" type="button"></button>
+    </div>
+    <div class="nav">
+      <button type="button" id="first" aria-label="First position" title="First position (up arrow)"><svg viewBox="0 0 24 24"><path d="M6 5v14M18 5l-8 7 8 7z"/></svg></button>
+      <button type="button" id="prev" aria-label="Previous move" title="Previous move (left arrow)"><svg viewBox="0 0 24 24"><path d="M16 5l-8 7 8 7z"/></svg></button>
+      <button type="button" id="next" aria-label="Next move" title="Next move (right arrow)"><svg viewBox="0 0 24 24"><path d="M8 5l8 7-8 7z"/></svg></button>
+      <button type="button" id="latest" aria-label="Latest move" title="Latest move (down arrow)"><svg viewBox="0 0 24 24"><path d="M18 5v14M6 5l8 7-8 7z"/></svg></button>
+    </div>
+    <form id="setup">
+      <label>Opponent
+        <select id="mode">
+          <option value="easy">The House, easy</option>
+          <option value="hard">The House, hard</option>
+          <option value="online">A friend, online</option>
+          <option value="two">A friend, same screen</option>
+        </select>
+      </label>
+      <button type="submit">New game</button>
+    </form>
+    <details id="options"><summary>House rules</summary>
+      <label><input type="checkbox" id="rescue"><span><b>Check interrupts a double move</b> If you're missing a turn and get checked, you can respond.</span></label>
+      <label><input type="checkbox" id="harsh" checked><span><b>Losing a turn with the king costs two</b> The one you gambled with, and your next one.</span></label>
+      <label><input type="checkbox" id="kings" checked><span><b>Kings can be gambled</b></span></label>
+      <label><input type="checkbox" id="free"><span><b>Unlimited chips</b></span></label>
+      <label><input type="checkbox" id="dots" checked><span><b>Red dots on risky moves</b> Changes right away, just for you.</span></label>
+      <p>The rest apply from your next game. Online, the host's rules count.</p>
+    </details>
+    <p id="inplay"></p>
+    <h2 id="oddsfor"></h2>
+    <dl id="odds"></dl>
+    <p class="rules">Capture the king to win. Nothing stops you from leaving your own king open, but red dots warn you. A spin costs your turn<span id="chiprule"> and one chip. Capture a piece to win a chip, up to 5</span>. <span id="kingrule">You can gamble your king too: select it to see its odds.</span></p>
+    <details><summary>Game history</summary><div id="moves" role="group" aria-label="Moves"></div></details>
+  </section>
+</main>
+<dialog id="promo" aria-label="Choose a promotion"></dialog>
+<script src="../shared/chess.js"></script>
+<script src="../shared/pieces.js"></script>
+<script src="../shared/vendor/peerjs.min.js"></script>
+<script src="../shared/net.js"></script>
+<script src="../shared/motion.js"></script>
+<script src="../shared/sound.js"></script>
+<script src="../shared/tutorial.js"></script>
+<script src="../gamble/rules.js"></script>
+<script src="../gamble/bot.js"></script>
+<script src="../gamble/game.js"></script>
+</body>
+</html>

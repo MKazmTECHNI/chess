@@ -1,0 +1,26 @@
+/* The tutorial card and the pulsing ring around whatever it points at. Colours come from the page. */
+.tut { position: relative; z-index: 10; margin: 0 6px 1.2rem 0; padding: 1rem 1.1rem 1.1rem;
+  background: #fff; color: #161616; border: 3px solid #161616; box-shadow: 8px 8px 0 #161616; font: 1rem/1.4 'Familjen Grotesk', system-ui, sans-serif; animation: tut-in .25s ease-out; }
+.tut-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: .35rem; }
+.tut-n { font-weight: 700; font-size: .85rem; color: #555; font-variant-numeric: tabular-nums; }
+.tut-skip { min-height: 36px; padding: 0 .3rem; border: 0; background: none; color: #555; font: inherit; font-size: .9rem; text-decoration: underline; cursor: pointer; }
+.tut-say { margin: 0 0 .7rem; font-size: 1.12rem; font-weight: 600; text-wrap: pretty; }
+.tut-do, .tut-yes { margin: 0; font-weight: 700; }
+.tut-do { color: #555; }
+.tut-do::before { content: ''; display: inline-block; width: .6em; height: .6em; margin-right: .45em; border-radius: 50%; background: currentColor; animation: tut-blink 1s infinite alternate; }
+.tut-yes { color: #11823b; }
+.tut-next { min-height: 44px; padding: 0 1.2rem; border: 0; background: #161616; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.tut :focus-visible { outline: 3px solid #2a6df4; outline-offset: 2px; }
+.tut-hi { position: relative; z-index: 6; outline: 4px solid #ff2fa0 !important; outline-offset: -4px; animation: tut-pulse 1s infinite alternate; }
+@keyframes tut-pulse { to { outline-color: #ffe14d; } }
+@keyframes tut-blink { to { opacity: .2; } }
+@keyframes tut-in { from { transform: translateY(20px); opacity: 0; } }
+@media (max-width: 860px) { .tut { order: -10; margin: 0 4px .8rem 0; box-shadow: 4px 4px 0 #161616; padding: .7rem .9rem .8rem; } .tut-say { font-size: 1rem; margin-bottom: .45rem; } }
+@media (prefers-reduced-motion: reduce) { .tut, .tut-hi, .tut-do::before { animation: none; } }
+.howto { min-height: 40px; padding: 0 .9rem; border: 2px solid currentColor; background: none; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
+.tut-again { display: block; margin-top: .5rem; min-height: 36px; padding: 0; border: 0; background: none; color: #555; font: inherit; font-size: .9rem; text-decoration: underline; cursor: pointer; }
+.tut-offer { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 1rem; background: #00000080; }
+.tut-offer .tut { width: min(400px, 100%); margin: 0; animation: tut-in .25s ease-out; }
+.tut-small { margin: 0 0 1rem; color: #555; }
+.tut-row { display: flex; gap: .6rem; flex-wrap: wrap; }
+.tut-no { min-height: 44px; padding: 0 1.2rem; border: 2px solid #161616; background: none; color: #161616; font: inherit; font-weight: 700; cursor: pointer; }

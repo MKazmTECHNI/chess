@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chess, but there’s an inconspicuous thermonuclear missile</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Familjen+Grotesk:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="../shared/pieces.css">
+<link rel="stylesheet" href="../shared/tutorial.css">
+<link rel="stylesheet" href="../nuke/nuke.css">
+</head>
+<body>
+<main>
+  <div class="frame">
+    <div class="table" id="table">
+      <div id="flash" aria-hidden="true" hidden></div>
+      <div id="result" role="group" aria-labelledby="verdict" hidden>
+        <strong id="verdict"></strong>
+        <p id="reason"></p>
+        <button type="button" id="again">New game</button>
+        <button type="button" id="review">Look back at the game</button>
+      </div>
+    </div>
+  </div>
+  <section class="side">
+    <div class="top">
+      <h1><a href="../index.html">Chess, but</a> there’s an inconspicuous thermonuclear missile</h1>
+      <button type="button" class="howto" id="howto">How to play</button>
+    </div>
+    <div id="players"></div>
+    <div id="silo">
+      <div class="gauge" id="codesbox">
+        <div class="label"><b>Launch codes</b><span id="codestext"></span></div>
+        <div class="tug" id="tug" role="img"><i class="mid"></i><i id="knob"></i></div>
+      </div>
+      <div class="gauge" id="fuelbox">
+        <div class="label"><b>Fuel</b><span id="fueltext"></span></div>
+        <div class="tank"><i id="fuel"></i></div>
+      </div>
+    </div>
+    <p id="status" role="status"></p>
+    <div id="invite" hidden>
+      <input id="link" readonly aria-label="Invite link">
+      <button type="button" id="copy">Copy link</button>
+    </div>
+    <button type="button" id="launch"></button>
+    <div class="nav">
+      <button type="button" id="first" aria-label="First position" title="First position (up arrow)"><svg viewBox="0 0 24 24"><path d="M6 5v14M18 5l-8 7 8 7z"/></svg></button>
+      <button type="button" id="prev" aria-label="Previous move" title="Previous move (left arrow)"><svg viewBox="0 0 24 24"><path d="M16 5l-8 7 8 7z"/></svg></button>
+      <button type="button" id="next" aria-label="Next move" title="Next move (right arrow)"><svg viewBox="0 0 24 24"><path d="M8 5l8 7-8 7z"/></svg></button>
+      <button type="button" id="latest" aria-label="Latest move" title="Latest move (down arrow)"><svg viewBox="0 0 24 24"><path d="M18 5v14M6 5l8 7-8 7z"/></svg></button>
+    </div>
+    <form id="setup">
+      <label>Opponent
+        <select id="mode">
+          <option value="easy">The General, easy</option>
+          <option value="hard">The General, hard</option>
+          <option value="online">A friend, online</option>
+          <option value="two">A friend, same screen</option>
+        </select>
+      </label>
+      <button type="submit">New game</button>
+    </form>
+    <details id="options"><summary>Options</summary>
+      <h2>On your screen</h2>
+      <label class="tick"><input type="checkbox" id="tint" checked><span><b>Show who owns each square</b></span></label>
+      <label class="tick"><input type="checkbox" id="dots" checked><span><b>Red dots on risky moves</b> Moves that leave your king open.</span></label>
+      <h2>From your next game</h2>
+      <label class="pick"><b>Blast</b><select id="o-blast"><option value="1">3 × 3</option><option value="2" selected>5 × 5</option><option value="3">7 × 7</option></select></label>
+      <label class="pick"><b>Time to run</b><select id="o-count"><option value="2">2 moves</option><option value="3" selected>3 moves</option><option value="4">4 moves</option></select></label>
+      <label class="pick"><b>Fuel needed</b><select id="o-fuel"><option value="20">20, early missiles</option><option value="30" selected>30</option><option value="50">50, endgame only</option></select></label>
+      <label class="tick"><input type="checkbox" id="o-turn" checked><span><b>The missile turns around</b> Off: retaking the middle just calls it off.</span></label>
+      <label class="tick"><input type="checkbox" id="o-craters" checked><span><b>Craters</b> Nobody can enter a blasted square for 3 rounds.</span></label>
+      <label class="tick"><input type="checkbox" id="o-sabotage" checked><span><b>Sabotage</b> Capturing a piece in the middle knocks the codes your way.</span></label>
+      <p>Online, the host’s options count.</p>
+    </details>
+    <p id="inplay"></p>
+    <details><summary>How it works</summary>
+      <ul class="rules">
+        <li>The missile sits on the four middle squares. A square belongs to whoever has more pieces on it or attacking it. Own more of the four and you hold the missile.</li>
+        <li>If you still hold it after the other side’s move, the launch codes move your way: two steps if you own 3 or 4 squares. If the middle is tied, the codes slip back a step each round.</li>
+        <li>Fuel goes up by one a round, two once half the material is gone, plus the points of every capture. After a blast it starts again from empty. Pawns are 1, knights and bishops 3, rooks 5, queens 9.</li>
+        <li>Cracked codes and a full tank: launching takes your turn. Pick any square, and everything in the zone around it is destroyed after the other side has had 3 moves. Your own pieces too.</li>
+        <li>If the other side takes the middle while it’s in the air, the missile turns round and flies at the same file on your side. The clock starts again, so you get the full time to run or take the middle back.</li>
+        <li>Capture the king to win, by hand or by missile. There’s no check rule, so watch the red dots. If both kings are blasted, everybody loses.</li>
+      </ul>
+    </details>
+    <details><summary>Game history</summary><ol id="moves"></ol></details>
+  </section>
+</main>
+<dialog id="promo" aria-label="Choose a promotion"></dialog>
+<script src="../shared/chess.js"></script>
+<script src="../shared/pieces.js"></script>
+<script src="../shared/vendor/peerjs.min.js"></script>
+<script src="../shared/net.js"></script>
+<script src="../shared/motion.js"></script>
+<script src="../shared/sound.js"></script>
+<script src="../shared/tutorial.js"></script>
+<script src="../nuke/rules.js"></script>
+<script src="../nuke/bot.js"></script>
+<script src="../nuke/game.js"></script>
+</body>
+</html>
